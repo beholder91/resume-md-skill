@@ -156,3 +156,46 @@ def test_render_options_reject_extreme_font_sizes():
         assert "8.5pt" in str(exc)
     else:
         raise AssertionError("Expected a font size validation error")
+
+
+def test_spacing_controls_preserve_text_font_size_and_change_line_positions():
+    from resume_md.fonts import resolve_font_stack
+    from resume_md.layout import render_document
+
+    markdown = '# Example\n\n## Experience\n\n### Example Company\n\nDesigner | Remote | 2023 - Present\n\n- ' + 'Designed useful products with the team. ' * 16
+    _, fonts = resolve_font_stack(TypographyStyle.AUTO, DocumentLanguage.ENGLISH)
+    documents = []
+    for leading in (1.4, 1.8):
+        options = RenderOptions(line_height=leading, spacing_scale=0.95)
+        document, metrics = render_document(markdown, markdown_to_resume_html(markdown), fonts, options, DocumentLanguage.ENGLISH)
+        documents.append(document)
+        assert metrics.body_font_pt == 10.5
+        assert metrics.line_height == leading
+        assert metrics.spacing_scale == 0.95
+
+    def lines(document):
+        return [box for page in document.pages for box in page._page_box.descendants() if type(box).__name__ == 'LineBox']
+
+    first, second = map(lines, documents)
+    assert second[-1].position_y > first[-1].position_y
+    # Metadata is below the company, not alongside it, in both layouts.
+    for rows in (first, second):
+        company = next(row for row in rows if row.element.tag == 'h3')
+        meta = next(row for row in rows if 'entry-meta' in (row.element.get('class') or ''))
+        assert meta.position_y >= company.position_y + company.height
+        assert abs(meta.position_x - company.position_x) < 1
+
+    normal = render_pdf(markdown)
+    adjusted = render_pdf(markdown, RenderOptions(line_height=1.4, spacing_scale=0.95))
+    def text(result):
+        return ''.join(''.join(page.extract_text().split()) for page in PdfReader(BytesIO(result.pdf)).pages)
+    assert text(normal) == text(adjusted)
+
+
+def test_spacing_options_reject_nonfinite_or_nonpositive_values():
+    import pytest
+
+    for field in ('line_height', 'spacing_scale'):
+        for value in (0, -1, float('nan'), float('inf')):
+            with pytest.raises(ValueError):
+                RenderOptions(**{field: value}).validate()

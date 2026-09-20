@@ -232,7 +232,7 @@ h2 {
 .summary-section .section-body {
   color: #3d4440;
   font-size: calc(var(--body-size) + 0.15pt);
-  line-height: 1.62;
+  line-height: var(--body-leading);
 }
 
 .entry {
@@ -450,4 +450,15 @@ hr {
   margin: 8pt 0;
   border: 0;
   border-top: 0.5pt solid var(--hairline);
+}
+
+/* 工作信息置于公司名称下方，长职位可自然换行。 */
+.experience-section .entry-head {
+  display: block;
+}
+
+.experience-section .entry-meta {
+  margin-top: 3pt;
+  white-space: normal;
+  text-align: left;
 }

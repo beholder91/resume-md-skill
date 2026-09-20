@@ -106,7 +106,11 @@ resume-md render resume.md \
 - `--language auto|zh-CN|en`
 - `--style auto|sans|serif|hybrid`
 - `--font-size 10.5`
+- `--line-height 数值`：正文行距倍数；省略时使用语言默认值。
+- `--spacing-scale 数值`：同比例调整章节与条目间距，不改变字体和字号。
 - `--json`
+
+工作经历的职位、城市与任职时间固定在公司名称下方，左对齐。字体和字号体系保持稳定，Agent 可根据渲染后的留白与分页调整间距；这些参数不自动优化布局，也不以压成一页为目标。
 
 诊断环境：
 

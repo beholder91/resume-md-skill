@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from importlib import resources
 import os
 import sys
@@ -147,6 +147,14 @@ def render_document(
     language: DocumentLanguage,
 ):
     values = _values(options.body_font_pt, language)
+    values = replace(
+        values,
+        leading=options.line_height if options.line_height is not None else values.leading,
+        section=values.section * options.spacing_scale,
+        entry=values.entry * options.spacing_scale,
+        bullet=values.bullet * options.spacing_scale,
+        header=values.header * options.spacing_scale,
+    )
     html = _build_html(markdown, content, fonts, values, language)
     document = HTML(string=html).render()
     pages, fill_ratio = _measure(document)
@@ -156,5 +164,7 @@ def render_document(
         density=0.0,
         fill_ratio=fill_ratio,
         section_top_pt=values.section,
+        line_height=values.leading,
+        spacing_scale=options.spacing_scale,
     )
     return document, metrics

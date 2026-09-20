@@ -49,6 +49,8 @@ def render(
         help="auto、sans、serif 或 hybrid。",
     ),
     font_size: float = typer.Option(10.5, "--font-size"),
+    line_height: Optional[float] = typer.Option(None, "--line-height", help="正文行距倍数；省略时使用语言默认值。"),
+    spacing_scale: float = typer.Option(1.0, "--spacing-scale", help="章节与条目间距比例，不改变字体或字号。"),
     json_output: bool = typer.Option(False, "--json", help="输出机器可读结果。"),
 ) -> None:
     destination = output or input_path.with_suffix(".pdf")
@@ -62,6 +64,8 @@ def render(
                 language=language,
                 style=style,
                 body_font_pt=font_size,
+                line_height=line_height,
+                spacing_scale=spacing_scale,
             ),
         )
         destination.parent.mkdir(parents=True, exist_ok=True)
@@ -77,6 +81,8 @@ def render(
         "style": result.style.value,
         "font": result.font_label,
         "font_size": result.metrics.body_font_pt,
+        "line_height": result.metrics.line_height,
+        "spacing_scale": result.metrics.spacing_scale,
         "extracted_characters": result.quality.extracted_characters,
     }
     if json_output:

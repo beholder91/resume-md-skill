@@ -105,7 +105,11 @@ Options:
 - `--language auto|zh-CN|en`
 - `--style auto|sans|serif|hybrid`
 - `--font-size 10.5`
+- `--line-height NUMBER`: body line-height multiplier; omitted uses the language default.
+- `--spacing-scale NUMBER`: scale section and entry spacing without changing typography.
 - `--json`
+
+Work metadata appears below the company name, left-aligned. Typography stays stable while the agent can adjust spacing after reviewing whitespace and page breaks. These controls do not automatically optimize layout or force a single page.
 
 Run `resume-md doctor` to check Python, Pango, fonts, and real PDF rendering.
 
