@@ -1,7 +1,7 @@
 import re
 from typing import Optional
 
-from .fonts import resolve_font_stack
+from .fonts import resolve_font_stack, resolve_preset
 from .layout import render_document
 from .models import DocumentLanguage, RenderOptions, RenderResult
 from .parser import markdown_to_resume_html
@@ -30,7 +30,10 @@ def render_pdf(markdown: str, options: Optional[RenderOptions] = None) -> Render
         if options.language == DocumentLanguage.AUTO
         else options.language
     )
-    style, fonts = resolve_font_stack(options.style, language)
+    if options.font is not None:
+        style, fonts = resolve_preset(options.font, language)
+    else:
+        style, fonts = resolve_font_stack(options.style, language)
     content = markdown_to_resume_html(markdown)
     document, metrics = render_document(
         markdown,

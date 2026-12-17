@@ -91,6 +91,18 @@ python3 resume-md-skill/plugins/resume-md/skills/resume-md/scripts/install.py
 Pango；Linux/WSL 会按需下载经过 SHA-256 校验、固定版本的 Noto
 Sans/Serif SC 字体。
 
+## 本地网页编辑器
+
+网页版、CLI 和 Skill 共用同一套排版引擎。请先安装 Pango、Python 和 Node.js 24。打开 http://localhost:5173 ，导入 Markdown 后按 ⌘/Ctrl + Enter 刷新预览。内容只发送到本机 API。默认加载虚构样例。
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -U pip
+.venv/bin/python -m pip install -e 'plugins/resume-md[dev]' -e 'apps/api[test]'
+npm ci
+npm run dev
+```
+
 ## CLI
 
 ```bash
@@ -105,6 +117,7 @@ resume-md render resume.md \
 
 - `--language auto|zh-CN|en`
 - `--style auto|sans|serif|hybrid`
+- `--font pingfang|heiti|songti|hybrid|noto|yahei|latin-sans|latin-serif|latin-hybrid`，指定后优先于样式，缺少字体时使用后备字体。
 - `--font-size 10.5`
 - `--line-height 数值`：正文行距倍数；省略时使用语言默认值。
 - `--spacing-scale 数值`：同比例调整章节与条目间距，不改变字体和字号。
@@ -164,7 +177,8 @@ PDF / DOCX / 图片 / 文本
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -e 'plugins/resume-md[dev]'
+.venv/bin/python -m pip install -U pip
+.venv/bin/python -m pip install -e 'plugins/resume-md[dev]' -e 'apps/api[test]'
 .venv/bin/pytest -q
 ```
 

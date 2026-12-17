@@ -90,6 +90,18 @@ python3 resume-md-skill/plugins/resume-md/skills/resume-md/scripts/install.py
 
 The installer creates an isolated virtual environment and renders a real smoke-test PDF. Linux/WSL downloads pinned Noto Sans/Serif SC fonts on demand and verifies their SHA-256 checksums.
 
+## Local web editor
+
+The editor, CLI and Skill share the same renderer. Install Pango, Python and Node.js 24. Open http://localhost:5173 and press Cmd/Ctrl + Enter to refresh the preview. Only the local API receives the Markdown. The default example is fictional.
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -U pip
+.venv/bin/python -m pip install -e 'plugins/resume-md[dev]' -e 'apps/api[test]'
+npm ci
+npm run dev
+```
+
 ## CLI
 
 ```bash
@@ -143,7 +155,8 @@ Version 0.1 supports macOS, Linux, and WSL. Native Windows, portraits, multi-col
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -e 'plugins/resume-md[dev]'
+.venv/bin/python -m pip install -U pip
+.venv/bin/python -m pip install -e 'plugins/resume-md[dev]' -e 'apps/api[test]'
 .venv/bin/pytest -q
 ```
 

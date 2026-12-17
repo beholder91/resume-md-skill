@@ -11,7 +11,7 @@ import typer
 
 from . import __version__
 from .fonts import font_cache_dir, resolve_font_stack
-from .models import DocumentLanguage, RenderOptions, TypographyStyle
+from .models import DocumentLanguage, FontPreset, RenderOptions, TypographyStyle
 from .renderer import render_pdf
 
 
@@ -48,6 +48,7 @@ def render(
         "--style",
         help="auto、sans、serif 或 hybrid。",
     ),
+    font: Optional[FontPreset] = typer.Option(None, "--font", help="指定字体预设，优先于 --style。"),
     font_size: float = typer.Option(10.5, "--font-size"),
     line_height: Optional[float] = typer.Option(None, "--line-height", help="正文行距倍数；省略时使用语言默认值。"),
     spacing_scale: float = typer.Option(1.0, "--spacing-scale", help="章节与条目间距比例，不改变字体或字号。"),
@@ -63,6 +64,7 @@ def render(
             RenderOptions(
                 language=language,
                 style=style,
+                font=font,
                 body_font_pt=font_size,
                 line_height=line_height,
                 spacing_scale=spacing_scale,

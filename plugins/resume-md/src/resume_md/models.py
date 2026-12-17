@@ -17,6 +17,18 @@ class TypographyStyle(str, Enum):
     HYBRID = "hybrid"
 
 
+class FontPreset(str, Enum):
+    PINGFANG = "pingfang"
+    HEITI = "heiti"
+    SONGTI = "songti"
+    HYBRID = "hybrid"
+    NOTO = "noto"
+    YAHEI = "yahei"
+    LATIN_SANS = "latin-sans"
+    LATIN_SERIF = "latin-serif"
+    LATIN_HYBRID = "latin-hybrid"
+
+
 @dataclass(frozen=True)
 class RenderOptions:
     language: DocumentLanguage = DocumentLanguage.AUTO
@@ -25,6 +37,7 @@ class RenderOptions:
 
     line_height: Optional[float] = None
     spacing_scale: float = 1.0
+    font: Optional[FontPreset] = None
 
     def validate(self) -> None:
         if not 8.5 <= self.body_font_pt <= 14:

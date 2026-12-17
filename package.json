@@ -1,0 +1,18 @@
+{
+  "name": "resumemd-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c green,cyan \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": ".venv/bin/uvicorn md2pdf_api.main:app --reload --port 8000",
+    "dev:web": "npm --prefix apps/web run dev",
+    "build": "npm --prefix apps/web run build",
+    "test:core": ".venv/bin/pytest tests"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
