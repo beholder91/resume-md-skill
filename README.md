@@ -93,7 +93,7 @@ Sans/Serif SC 字体。
 
 ## 本地网页编辑器
 
-网页版、CLI 和 Skill 共用同一套排版引擎。请先安装 Pango、Python 和 Node.js 24。打开 http://localhost:5173 ，导入 Markdown 后按 ⌘/Ctrl + Enter 刷新预览。内容只发送到本机 API。默认加载虚构样例。
+网页版、CLI 和 Skill 共用同一套排版引擎。请先安装 Pango、Python 和 Node.js 24。打开 http://localhost:5173 ，导入 Markdown 后按 ⌘/Ctrl + Enter 刷新预览。内容只发送到本机 API。默认加载虚构样例。若本地 API 端口 18765 被占用，可用 `RESUMEMD_API_PORT=18766 npm run dev` 更换。
 
 ```bash
 python3 -m venv .venv

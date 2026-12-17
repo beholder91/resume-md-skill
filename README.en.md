@@ -92,7 +92,7 @@ The installer creates an isolated virtual environment and renders a real smoke-t
 
 ## Local web editor
 
-The editor, CLI and Skill share the same renderer. Install Pango, Python and Node.js 24. Open http://localhost:5173 and press Cmd/Ctrl + Enter to refresh the preview. Only the local API receives the Markdown. The default example is fictional.
+The editor, CLI and Skill share the same renderer. Install Pango, Python and Node.js 24. Open http://localhost:5173 and press Cmd/Ctrl + Enter to refresh the preview. Only the local API receives the Markdown. The default example is fictional. If port 18765 is busy, use `RESUMEMD_API_PORT=18766 npm run dev`.
 
 ```bash
 python3 -m venv .venv

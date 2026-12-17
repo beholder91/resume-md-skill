@@ -7,7 +7,7 @@
   ],
   "scripts": {
     "dev": "concurrently -k -n api,web -c green,cyan \"npm:dev:api\" \"npm:dev:web\"",
-    "dev:api": ".venv/bin/uvicorn md2pdf_api.main:app --reload --port 8000",
+    "dev:api": ".venv/bin/uvicorn md2pdf_api.main:app --reload --port ${RESUMEMD_API_PORT:-18765}",
     "dev:web": "npm --prefix apps/web run dev",
     "build": "npm --prefix apps/web run build",
     "test:core": ".venv/bin/pytest tests"
